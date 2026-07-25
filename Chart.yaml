@@ -1,0 +1,12 @@
+apiVersion: v2
+name: ollama-qwen
+description: Ollama server preloaded with the qwen2.5:3b model
+type: application
+version: 0.1.0
+appVersion: "0.6"
+keywords:
+  - ollama
+  - qwen
+  - llm
+maintainers:
+  - name: Stratus Platform Team

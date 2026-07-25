@@ -1,0 +1,4 @@
+# kind + podman: preload the image with ./load-image.sh, then install with this file.
+image:
+  fullImage: localhost/ollama-qwen:local
+  pullPolicy: Never

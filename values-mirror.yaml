@@ -1,0 +1,7 @@
+# Pull Ollama from the Docker Hub mirror instead of docker.io (fixes TLS/cipher errors).
+image:
+  fullImage: ""
+  registry: registry1-docker-io.repo.cci.nokia.net
+  repository: ollama/ollama
+  tag: latest
+  pullPolicy: IfNotPresent

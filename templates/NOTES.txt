@@ -1,0 +1,10 @@
+Ollama is starting with model {{ .Values.model }}.
+
+In-cluster API endpoint:
+  http://{{ include "ollama-qwen.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
+
+Port-forward for local access:
+  kubectl port-forward svc/{{ include "ollama-qwen.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+
+Test the API:
+  curl http://localhost:{{ .Values.service.port }}/api/tags

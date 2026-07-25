@@ -1,0 +1,35 @@
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  # Optional override, e.g. localhost/ollama-qwen:local for kind + podman preload.
+  fullImage: ""
+  # Docker Hub mirror avoids TLS/cipher errors on some clusters (see values-mirror.yaml).
+  registry: registry1-docker-io.repo.cci.nokia.net
+  repository: ollama/ollama
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Model pulled on first startup (cached on the persistent volume).
+model: qwen2.5:3b
+
+service:
+  type: ClusterIP
+  port: 11434
+
+persistence:
+  enabled: true
+  storage: 5Gi
+  # storageClass: ""
+
+gpu:
+  enabled: false
+  count: 1
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 2Gi
+  limits:
+    cpu: "2"
+    memory: 4Gi

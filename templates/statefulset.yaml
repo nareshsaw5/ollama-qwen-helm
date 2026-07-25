@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "ollama-qwen.fullname" . }}
+  labels:
+    {{- include "ollama-qwen.labels" . | nindent 4 }}
+spec:
+  serviceName: {{ include "ollama-qwen.fullname" . }}-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "ollama-qwen.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "ollama-qwen.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: ollama
+          image: {{ include "ollama-qwen.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - /bin/sh
+            - -c
+          args:
+            - |
+              ollama serve &
+              until ollama list >/dev/null 2>&1; do sleep 1; done
+              ollama pull {{ .Values.model | quote }}
+              wait
+          ports:
+            - name: http
+              containerPort: 11434
+          env:
+            - name: OLLAMA_HOST
+              value: "0.0.0.0:11434"
+          resources:
+            {{- $res := .Values.resources | deepCopy }}
+            {{- if .Values.gpu.enabled }}
+            {{- $limits := default dict $res.limits }}
+            {{- $_ := set $limits "nvidia.com/gpu" .Values.gpu.count }}
+            {{- $_ := set $res "limits" $limits }}
+            {{- end }}
+            {{- toYaml $res | nindent 12 }}
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            failureThreshold: 120
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/tags
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          volumeMounts:
+            - name: ollama-data
+              mountPath: /root/.ollama
+      {{- if not .Values.persistence.enabled }}
+      volumes:
+        - name: ollama-data
+          emptyDir: {}
+      {{- end }}
+  {{- if .Values.persistence.enabled }}
+  volumeClaimTemplates:
+    - metadata:
+        name: ollama-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        {{- if .Values.persistence.storageClass }}
+        storageClassName: {{ .Values.persistence.storageClass | quote }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.persistence.storage }}
+  {{- end }}
