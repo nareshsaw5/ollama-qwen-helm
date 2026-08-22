@@ -19,21 +19,31 @@ spec:
         - name: ollama
           image: {{ include "ollama-qwen.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.modelPullOnStartup }}
           command:
             - /bin/sh
             - -c
           args:
             - |
+              set -e
               ollama serve &
+              server_pid=$!
               until ollama list >/dev/null 2>&1; do sleep 1; done
+              echo "pulling model {{ .Values.model }}"
               ollama pull {{ .Values.model | quote }}
-              wait
+              ollama list | grep -qF {{ .Values.model | quote }}
+              wait "$server_pid"
+          {{- end }}
           ports:
             - name: http
               containerPort: 11434
           env:
             - name: OLLAMA_HOST
               value: "0.0.0.0:11434"
+            {{- range $key, $value := .Values.extraEnv }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
           resources:
             {{- $res := .Values.resources | deepCopy }}
             {{- if .Values.gpu.enabled }}

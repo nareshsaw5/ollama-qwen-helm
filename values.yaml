@@ -10,12 +10,16 @@ image:
   tag: latest
   pullPolicy: IfNotPresent
 
-# Model pulled on first startup (cached on the persistent volume).
+# Model cached on the persistent volume. For kind + podman, pull on the host via pull-model.sh.
 model: qwen2.5:3b
+# Pull inside the pod at startup (needs outbound access to registry.ollama.ai).
+modelPullOnStartup: true
 
 service:
   type: ClusterIP
   port: 11434
+  # Additional Service name for in-cluster DNS (e.g. LiteLLM api_base http://ollama:11434).
+  aliasName: ollama
 
 persistence:
   enabled: true
@@ -25,6 +29,11 @@ persistence:
 gpu:
   enabled: false
   count: 1
+
+# Extra container env vars (merged into the Ollama pod).
+extraEnv:
+  # Skip ollama.com cloud API calls (broken behind corporate TLS proxies).
+  OLLAMA_NO_CLOUD: "1"
 
 resources:
   requests:

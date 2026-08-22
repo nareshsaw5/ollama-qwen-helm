@@ -27,3 +27,20 @@ spec:
       targetPort: http
   selector:
     {{- include "ollama-qwen.selectorLabels" . | nindent 4 }}
+{{- if .Values.service.aliasName }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.service.aliasName }}
+  labels:
+    {{- include "ollama-qwen.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: http
+  selector:
+    {{- include "ollama-qwen.selectorLabels" . | nindent 4 }}
+{{- end }}

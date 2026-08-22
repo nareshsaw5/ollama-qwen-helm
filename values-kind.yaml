@@ -2,3 +2,14 @@
 image:
   fullImage: localhost/ollama-qwen:local
   pullPolicy: Never
+
+# kind nodes often cannot reach registry.ollama.ai; pull-model.sh loads from the host.
+modelPullOnStartup: false
+
+# Corporate HTTP proxies often break TLS to ollama.com; clear proxy in the pod.
+extraEnv:
+  OLLAMA_NO_CLOUD: "1"
+  HTTP_PROXY: ""
+  HTTPS_PROXY: ""
+  http_proxy: ""
+  https_proxy: ""

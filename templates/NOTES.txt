@@ -2,6 +2,11 @@ Ollama is starting with model {{ .Values.model }}.
 
 In-cluster API endpoint:
   http://{{ include "ollama-qwen.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
+{{- if .Values.service.aliasName }}
+
+LiteLLM / alias DNS:
+  http://{{ .Values.service.aliasName }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
+{{- end }}
 
 Port-forward for local access:
   kubectl port-forward svc/{{ include "ollama-qwen.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }} -n {{ .Release.Namespace }}

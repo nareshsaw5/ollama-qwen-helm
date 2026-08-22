@@ -7,7 +7,7 @@
 # Usage:
 #   chmod +x load-image.sh
 #   ./load-image.sh
-#   helm upgrade --install ollama-qwen . -f values-kind.yaml -n ollama --create-namespace
+#   helm upgrade --install ollama-qwen . -f values-kind.yaml -n stratus --create-namespace
 
 set -euo pipefail
 
@@ -70,4 +70,4 @@ echo "  # or: podman exec ${node} crictl images | grep ollama-qwen"
 echo
 echo "Deploy:"
 echo "  ./install.sh"
-echo "  # or: helm upgrade --install ollama-qwen . -f values-kind.yaml -n ollama --create-namespace"
+echo "  # or: helm upgrade --install ollama-qwen . -f values-kind.yaml -n stratus --create-namespace"
