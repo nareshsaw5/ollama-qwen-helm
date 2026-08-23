@@ -1,5 +1,5 @@
 nameOverride: ""
-fullnameOverride: ""
+fullnameOverride: ollama-qwen
 
 image:
   # Optional override, e.g. localhost/ollama-qwen:local for kind + podman preload.

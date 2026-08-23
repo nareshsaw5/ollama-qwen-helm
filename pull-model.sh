@@ -20,7 +20,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${ROOT}/lib/common.sh"
 
 MODEL="${OLLAMA_MODEL:-qwen2.5:3b}"
-NAMESPACE="${OLLAMA_NAMESPACE:-${STRATUS_NS:-stratus}}"
+NAMESPACE="${OLLAMA_NAMESPACE:-${STRATUS_NS:-platform}}"
 RELEASE="${OLLAMA_RELEASE:-ollama-qwen}"
 POD="${OLLAMA_POD:-${RELEASE}-0}"
 LOCAL_REF="${OLLAMA_IMAGE:-localhost/ollama-qwen:local}"

@@ -73,11 +73,18 @@ spec:
           volumeMounts:
             - name: ollama-data
               mountPath: /root/.ollama
-      {{- if not .Values.persistence.enabled }}
+            - name: zscaler-ca
+              mountPath: /usr/local/share/ca-certificates/zscaler.crt
+              subPath: zscaler.crt
+              readOnly: true
       volumes:
+      {{- if not .Values.persistence.enabled }}
         - name: ollama-data
           emptyDir: {}
       {{- end }}
+        - name: zscaler-ca
+          configMap:
+            name: zscaler-ca
   {{- if .Values.persistence.enabled }}
   volumeClaimTemplates:
     - metadata:
